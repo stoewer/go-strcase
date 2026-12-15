@@ -36,7 +36,7 @@ func delimiterCase(s string, delimiter rune, upperCase bool) string {
 				buffer = append(buffer, delimiter)
 			}
 		} else if isUpper(curr) {
-			if isLower(prev) || (isUpper(prev) && isLower(next)) {
+			if isLower(prev) || isDigit(prev) || (isUpper(prev) && isLower(next)) {
 				buffer = append(buffer, delimiter)
 			}
 			buffer = append(buffer, adjustCase(curr))
@@ -52,7 +52,7 @@ func delimiterCase(s string, delimiter rune, upperCase bool) string {
 			buffer = append(buffer, delimiter)
 		}
 	} else if len(s) > 0 {
-		if isUpper(curr) && isLower(prev) && prev != 0 {
+		if isUpper(curr) && (isLower(prev) || isDigit(prev)) && prev != 0 {
 			buffer = append(buffer, delimiter)
 		}
 		buffer = append(buffer, adjustCase(curr))
