@@ -18,6 +18,7 @@ func TestKebabCase(t *testing.T) {
 		"FooID":                      "foo-id",
 		" FooBar\t":                  "foo-bar",
 		"HTTPStatusCode":             "http-status-code",
+		"Foo2Bar":                    "foo2-bar",
 		"ParseURL.DoParse":           "parse-url.do-parse",
 		"Convert Space":              "convert-space",
 		"Convert-dash":               "convert-dash",
