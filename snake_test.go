@@ -110,3 +110,12 @@ func TestDelimiterCaseTrailingDelimiters(t *testing.T) {
 		})
 	}
 }
+
+func TestASCIIWhitespace(t *testing.T) {
+	for _, space := range []string{"\t", "\n", "\v", "\f", "\r", " "} {
+		input := "first" + space + "name"
+		assert.Equal(t, "first_name", SnakeCase(input))
+		assert.Equal(t, "first-name", KebabCase(input))
+		assert.Equal(t, "firstName", LowerCamelCase(input))
+	}
+}

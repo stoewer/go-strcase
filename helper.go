@@ -35,7 +35,7 @@ func toUpper(ch rune) rune {
 
 // isSpace checks if a character is some kind of whitespace.
 func isSpace(ch rune) bool {
-	return ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r'
+	return ch == ' ' || ('\t' <= ch && ch <= '\r')
 }
 
 // isDigit checks if a character is a digit. More precisely it evaluates if it is
