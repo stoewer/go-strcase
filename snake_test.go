@@ -25,6 +25,7 @@ func TestSnakeCase(t *testing.T) {
 		"Skip___MultipleUnderscores": "skip_multiple_underscores",
 		"Skip   MultipleSpaces":      "skip_multiple_spaces",
 		"Skip---MultipleDashes":      "skip_multiple_dashes",
+		"Foo\x00Bar":                 "foo\x00bar",
 	}
 
 	for camel, snake := range data {
@@ -48,6 +49,7 @@ func TestUpperSnakeCase(t *testing.T) {
 		"Skip___MultipleUnderscores": "SKIP_MULTIPLE_UNDERSCORES",
 		"Skip   MultipleSpaces":      "SKIP_MULTIPLE_SPACES",
 		"Skip---MultipleDashes":      "SKIP_MULTIPLE_DASHES",
+		"Foo\x00Bar":                 "FOO\x00BAR",
 	}
 
 	for camel, snake := range data {

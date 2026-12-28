@@ -24,6 +24,7 @@ func TestKebabCase(t *testing.T) {
 		"Skip___MultipleUnderscores": "skip-multiple-underscores",
 		"Skip   MultipleSpaces":      "skip-multiple-spaces",
 		"Skip---MultipleDashes":      "skip-multiple-dashes",
+		"Foo\x00Bar":                 "foo\x00bar",
 	}
 
 	for camel, snake := range data {
