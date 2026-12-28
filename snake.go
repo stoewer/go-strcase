@@ -28,11 +28,17 @@ func delimiterCase(s string, delimiter rune, upperCase bool) string {
 		adjustCase = toUpper
 	}
 
-	var prev rune
-	var curr rune
-	for _, next := range s {
+	runes := []rune(s)
+	for i, curr := range runes {
+		var prev, next rune
+		if i > 0 {
+			prev = runes[i-1]
+		}
+		if i+1 < len(runes) {
+			next = runes[i+1]
+		}
 		if isDelimiter(curr) {
-			if !isDelimiter(prev) {
+			if i == 0 || !isDelimiter(prev) {
 				buffer = append(buffer, delimiter)
 			}
 		} else if isUpper(curr) {
@@ -40,22 +46,9 @@ func delimiterCase(s string, delimiter rune, upperCase bool) string {
 				buffer = append(buffer, delimiter)
 			}
 			buffer = append(buffer, adjustCase(curr))
-		} else if curr != 0 {
+		} else {
 			buffer = append(buffer, adjustCase(curr))
 		}
-		prev = curr
-		curr = next
-	}
-
-	if isDelimiter(curr) {
-		if !isDelimiter(prev) {
-			buffer = append(buffer, delimiter)
-		}
-	} else if len(s) > 0 {
-		if isUpper(curr) && isLower(prev) && prev != 0 {
-			buffer = append(buffer, delimiter)
-		}
-		buffer = append(buffer, adjustCase(curr))
 	}
 
 	return string(buffer)

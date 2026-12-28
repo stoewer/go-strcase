@@ -30,6 +30,8 @@ func TestUpperCamelCase(t *testing.T) {
 		"HTTPStatusCode":        "HttpStatusCode",
 		"cfg2_test":             "Cfg2Test",
 		"Cfg2Test":              "Cfg2Test",
+		"foo\x00bar":            "Foo\x00bar",
+		"\x00foo":               "\x00foo",
 	}
 
 	for in, out := range data {
@@ -60,6 +62,7 @@ func TestLowerCamelCase(t *testing.T) {
 		"HTTPStatusCode":        "httpStatusCode",
 		"cfg2_test":             "cfg2Test",
 		"cfg2Test":              "cfg2Test",
+		"Foo\x00Bar":            "foo\x00bar",
 	}
 
 	for in, out := range data {
